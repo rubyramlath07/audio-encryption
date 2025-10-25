@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Encryption Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon-lock">🔐</div>
+            <h1>Audio Encryption Tool</h1>
+            <p class="subtitle">Secure your audio files with AES-128 encryption</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="encrypt">🔒 Encrypt</button>
+            <button class="tab-btn" data-tab="decrypt">🔓 Decrypt</button>
+            <button class="tab-btn" data-tab="info">ℹ️ Info</button>
+        </div>
+
+        <div id="encrypt-tab" class="tab-content active">
+            <div class="card">
+                <h2 style="margin-bottom: var(--space-24); font-size: var(--font-size-2xl);">Encrypt Audio File</h2>
+                
+                <div class="alert alert-success" id="encrypt-success"></div>
+                <div class="alert alert-error" id="encrypt-error"></div>
+
+                <form id="encrypt-form">
+                    <div class="form-group">
+                        <label>Select Audio File</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="encrypt-file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" required>
+                            <label for="encrypt-file" class="file-input-label" id="encrypt-file-label">
+                                <div>
+                                    <div style="font-size: 32px; margin-bottom: 8px;">📁</div>
+                                    <div>Click to select audio file</div>
+                                    <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">MP3, WAV, OGG, M4A, FLAC</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="file-info" id="encrypt-file-info"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="encrypt-password">Encryption Password</label>
+                        <div class="password-toggle">
+                            <input type="password" id="encrypt-password" placeholder="Enter a strong password" required>
+                            <button type="button" class="toggle-password" data-target="encrypt-password">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="encrypt-confirm-password">Confirm Password</label>
+                        <div class="password-toggle">
+                            <input type="password" id="encrypt-confirm-password" placeholder="Re-enter password" required>
+                            <button type="button" class="toggle-password" data-target="encrypt-confirm-password">👁️</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">🔒 Encrypt File</button>
+                </form>
+
+                <div class="loading" id="encrypt-loading">
+                    <div class="spinner"></div>
+                    <div>Encrypting your file...</div>
+                </div>
+
+                <div class="download-link" id="encrypt-download-link"></div>
+            </div>
+        </div>
+
+        <div id="decrypt-tab" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: var(--space-24); font-size: var(--font-size-2xl);">Decrypt Audio File</h2>
+                
+                <div class="alert alert-success" id="decrypt-success"></div>
+                <div class="alert alert-error" id="decrypt-error"></div>
+
+                <form id="decrypt-form">
+                    <div class="form-group">
+                        <label>Select Encrypted File</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="decrypt-file" accept=".encrypted,.enc,.bin" required>
+                            <label for="decrypt-file" class="file-input-label" id="decrypt-file-label">
+                                <div>
+                                    <div style="font-size: 32px; margin-bottom: 8px;">📁</div>
+                                    <div>Click to select encrypted file</div>
+                                    <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">.encrypted, .enc, .bin files</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="file-info" id="decrypt-file-info"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="decrypt-password">Decryption Password</label>
+                        <div class="password-toggle">
+                            <input type="password" id="decrypt-password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" data-target="decrypt-password">👁️</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">🔓 Decrypt File</button>
+                </form>
+
+                <div class="loading" id="decrypt-loading">
+                    <div class="spinner"></div>
+                    <div>Decrypting your file...</div>
+                </div>
+
+                <div class="download-link" id="decrypt-download-link"></div>
+            </div>
+        </div>
+
+        <div id="info-tab" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: var(--space-24); font-size: var(--font-size-2xl);">About This Tool</h2>
+                
+                <p style="margin-bottom: var(--space-16); color: var(--color-text-secondary);">
+                    This application uses <strong>AES-128 encryption</strong> (via Fernet) with PBKDF2 key derivation to securely encrypt and decrypt your audio files. All processing happens locally in your browser - your files never leave your device.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔐</div>
+                        <div class="feature-title">AES-128 Encryption</div>
+                        <div class="feature-desc">Military-grade encryption algorithm</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔑</div>
+                        <div class="feature-title">PBKDF2 Key Derivation</div>
+                        <div class="feature-desc">100,000 iterations for security</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💻</div>
+                        <div class="feature-title">Client-Side Processing</div>
+                        <div class="feature-desc">Your files stay on your device</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎵</div>
+                        <div class="feature-title">All Audio Formats</div>
+                        <div class="feature-desc">MP3, WAV, FLAC, M4A, OGG</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--space-32); padding: var(--space-16); background: var(--color-secondary); border-radius: var(--radius-base);">
+                    <h3 style="margin-bottom: var(--space-12); font-size: var(--font-size-lg);">Security Tips</h3>
+                    <ul style="padding-left: var(--space-20); color: var(--color-text-secondary);">
+                        <li style="margin-bottom: var(--space-8);">Use strong passwords (12+ characters with mix of letters, numbers, symbols)</li>
+                        <li style="margin-bottom: var(--space-8);">Never share your encryption password</li>
+                        <li style="margin-bottom: var(--space-8);">Keep your encrypted files and password separate</li>
+                        <li>Remember: If you lose your password, your files cannot be recovered</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
